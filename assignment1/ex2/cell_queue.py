@@ -59,8 +59,6 @@ class pyExecutor:
             for robot in range(num_robots):
                 if move >= len(plan.actions[robot]):
                     continue
-                if len(staged_actions[robot]) >= self.max_moves_per_window:
-                    continue
                 a = plan.actions[robot][move]
                 if a == MAPF.Action.W or a == MAPF.Action.NA:
                     continue

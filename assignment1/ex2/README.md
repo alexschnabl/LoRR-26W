@@ -10,5 +10,5 @@ assignment1/run.sh --executor ex2/naive -i Start-Kit/example_problems/random.dom
 | --- | ---: |
 | naive | 0 |
 | always_go | 145 |
-| cell_queue | 214 |
+| cell_queue | 659 |
 | C++ default | 697 |
