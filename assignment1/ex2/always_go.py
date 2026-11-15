@@ -1,8 +1,5 @@
 """
-pyExecutor.py — Default naive Python Executor.
-
-process_new_plan pushes all plan actions to staged, truncates to 10,
-and propagates the terminal state from the agent's current location.
+always_go.py — stage one window, predict from the real position, always GO.
 """
 import MAPF
 import random
@@ -18,14 +15,13 @@ class pyExecutor:
     def initialize(self, preprocess_time_limit: int):
         DELTA[1] = self.env.cols
         DELTA[3] = -self.env.cols
+        
+        self.max_moves_per_window = self.env.min_planner_communication_time //  (self.env.action_time * self.env.max_counter)
 
     def process_new_plan(self, sync_time_limit: int, plan, staged_actions) -> list:
-        # Push all plan actions, then truncate to MAX_STAGED
         for i in range(len(plan.actions)):
-            for a in plan.actions[i]:
-                staged_actions[i].append(a)
-            if len(staged_actions[i]) > MAX_STAGED:
-                del staged_actions[i][MAX_STAGED:]
+            for a in range(min(self.max_moves_per_window, len(plan.actions[i]))):
+                staged_actions[i].append(plan.actions[i][a])
 
         # Propagate terminal state from current location through staged actions
         predicted = []
@@ -33,8 +29,8 @@ class pyExecutor:
         rows = self.env.rows
         env_map = self.env.map
         for i in range(self.env.num_of_agents):
-            loc = self.env.curr_states[i].location
-            ori = self.env.curr_states[i].orientation
+            loc = self.env.system_states[i].location
+            ori = self.env.system_states[i].orientation
             for a in staged_actions[i]:
                 if a == MAPF.Action.FW:
                     nxt = loc + DELTA[ori]
@@ -50,6 +46,6 @@ class pyExecutor:
 
     def next_command(self, exec_time_limit: int) -> list:
         return [
-            random.choice([MAPF.ExecutionCommand.GO, MAPF.ExecutionCommand.STOP])
+            MAPF.ExecutionCommand.GO
             for _ in range(self.env.num_of_agents)
         ]

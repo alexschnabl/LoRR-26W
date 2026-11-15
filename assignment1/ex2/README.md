@@ -9,4 +9,6 @@ assignment1/run.sh --executor ex2/naive -i Start-Kit/example_problems/random.dom
 | Executor | Completed tasks |
 | --- | ---: |
 | naive | 0 |
+| always_go | 145 |
+| cell_queue | 214 |
 | C++ default | 697 |
