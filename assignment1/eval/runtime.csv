@@ -1,0 +1,7 @@
+component,method,calls,median_ms,mean_ms,max_ms
+naive scheduler,plan,101,0.098,0.130,2.9
+hungarian scheduler,plan,101,10.625,20.839,1121.8
+naive executor,process_new_plan,100,13.489,13.483,17.3
+naive executor,next_command,1000,0.102,0.106,0.2
+cell_queue executor,process_new_plan,100,11.090,11.450,59.6
+cell_queue executor,next_command,999,1.687,1.658,3.0
