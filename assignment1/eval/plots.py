@@ -49,7 +49,7 @@ for factor, title in titles.items():
     if factor != "domain":
         values = sorted(values, key=float)
 
-    plt.figure(figsize=(7, 4))
+    plt.figure(figsize=(3.6, 2.5))
     for i, config in enumerate(configs):
         means = [data.loc[(value, config), "tasks_mean"] for value in values]
         stds = [data.loc[(value, config), "tasks_std"] for value in values]
@@ -58,8 +58,8 @@ for factor, title in titles.items():
 
     plt.xticks(range(len(values)), values)
     plt.xlabel(title)
-    plt.ylabel("Completed tasks (mean of 5 runs)")
-    plt.legend(frameon=False, fontsize=8)
+    plt.ylabel("Completed tasks")
+    plt.legend(frameon=False, fontsize=6, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     plt.grid(axis="y", alpha=0.3)
     plt.gca().spines[["top", "right"]].set_visible(False)
     plt.tight_layout()
