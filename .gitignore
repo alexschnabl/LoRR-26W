@@ -22,3 +22,8 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Reports and hand-ins (personal data)
+assignment1/report/
+assignment2/report/
+handin/
